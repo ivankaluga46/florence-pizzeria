@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Проверки модулей — Флоренция</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px; max-width: 720px; margin: 0 auto; }
+    .ok { color: #16A34A; font-weight: 600; }
+    .fail { color: #DC2626; font-weight: 600; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Автопроверки модулей</h1>
+  <ul id="results"></ul>
+  <script type="module">
+    import { MENU_ITEMS } from '../src/catalog/data.js';
+    import { filterMenuItems } from '../src/catalog/catalog.js';
+    import { calculateTotals } from '../src/cart/cart.js';
+    import { validateOrderForm } from '../src/checkout/checkout.js';
+
+    const list = document.getElementById('results');
+    function assert(name, condition) {
+      const li = document.createElement('li');
+      li.className = condition ? 'ok' : 'fail';
+      li.textContent = `${condition ? 'PASS' : 'FAIL'} — ${name}`;
+      list.appendChild(li);
+    }
+
+    assert('Фильтр категории pizza возвращает только пиццы',
+      filterMenuItems(MENU_ITEMS, { category: 'pizza' }).every((i) => i.category_id === 'pizza'));
+    assert('Поиск по слову "сыр" находит позиции с сыром',
+      filterMenuItems(MENU_ITEMS, { query: 'сыр' }).length >= 2);
+    assert('Доставка 200 ₽ при заказе ниже 1 200 ₽',
+      calculateTotals([{ price: 590, qty: 1 }]).deliveryFee === 200);
+    assert('Бесплатная доставка от 1 200 ₽',
+      calculateTotals([{ price: 690, qty: 2 }]).deliveryFee === 0);
+    assert('Валидация блокирует пустой телефон',
+      validateOrderForm({ name: 'Анна', phone: '', address: 'ул. Ленина, 10' }).isValid === false);
+    assert('Валидация пропускает корректную форму',
+      validateOrderForm({ name: 'Анна', phone: '+7 900 123-45-67', address: 'ул. Ленина, 10, кв 5' }).isValid === true);
+  </script>
+</body>
+</html>
