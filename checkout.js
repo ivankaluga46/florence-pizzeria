@@ -1,6 +1,6 @@
 // Модуль checkout: валидация формы, генерация номера заказа и сохранение заявки (F-07..F-08)
-import { STORAGE_KEYS } from '../ui/config.js';
-import { formatPrice } from '../ui/ui.js';
+import { STORAGE_KEYS } from './config.js';
+import { formatPrice } from './ui.js';
 
 export function validateOrderForm({ name, phone, address }) {
   const errors = {};
