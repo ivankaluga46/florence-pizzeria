@@ -1,8 +1,8 @@
 // Точка входа: связывает модули ui, catalog, cart и checkout
-import { renderWorkHoursBanner, showToast } from './ui/ui.js';
-import { initCatalog } from './catalog/catalog.js';
-import { CartStore, renderCart } from './cart/cart.js';
-import { initCheckout } from './checkout/checkout.js';
+import { renderWorkHoursBanner, showToast } from './ui.js';
+import { initCatalog } from './catalog.js';
+import { CartStore, renderCart } from './cart.js';
+import { initCheckout } from './checkout.js';
 
 renderWorkHoursBanner(document.getElementById('work-banner'));
 
