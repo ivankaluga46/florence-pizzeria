@@ -1,6 +1,6 @@
 // Модуль cart: управление корзиной, расчёт доставки и localStorage (F-04..F-06)
-import { DELIVERY_RULES, STORAGE_KEYS } from '../ui/config.js';
-import { formatPrice } from '../ui/ui.js';
+import { DELIVERY_RULES, STORAGE_KEYS } from './config.js';
+import { formatPrice } from './ui.js';
 
 export function calculateTotals(items, rules = DELIVERY_RULES) {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
