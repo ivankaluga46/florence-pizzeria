@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Флоренция — пиццерия с доставкой</title>
+  <link rel="stylesheet" href="src/ui/styles.css">
+</head>
+<body>
+  <div id="work-banner" class="work-banner" hidden></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">🍕 Флоренция</a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#cart" class="cart-link">
+        Корзина <span id="cart-badge">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" id="delivery">
+      <div class="hero__box">
+        <div>
+          <h1>Горячая итальянская пицца на тонком тесте</h1>
+          <p>Готовим под заказ из свежих ингредиентов и привозим домой и в офис за 40–60 минут.</p>
+          <a href="#menu" class="btn btn--primary">Перейти к меню</a>
+        </div>
+        <div class="delivery-info">
+          <strong>Условия доставки</strong>
+          <ul>
+            <li>Ежедневно с 10:00 до 23:00</li>
+            <li>Доставка — <strong>200 ₽</strong></li>
+            <li>От <strong>1 200 ₽</strong> — бесплатно</li>
+            <li>Оплата наличными или картой курьеру</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section id="menu" aria-label="Каталог меню">
+        <h2 class="section-title">Меню</h2>
+        <div class="catalog-controls">
+          <div id="category-tabs" class="tabs" role="tablist" aria-label="Категории"></div>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Поиск по названию или составу..."
+            aria-label="Поиск по меню"
+          >
+        </div>
+        <div id="menu-grid" class="menu-grid"></div>
+      </section>
+
+      <aside id="cart" class="sidebar" aria-label="Корзина и оформление заказа">
+        <div class="sidebar__header">
+          <h2 class="section-title" style="margin: 0; font-size: 20px;">Корзина</h2>
+          <button type="button" id="clear-cart-btn" class="btn btn--secondary btn--sm">Очистить</button>
+        </div>
+
+        <div id="cart-list" class="cart-list"></div>
+        <div id="cart-summary" class="cart-summary"></div>
+
+        <form id="order-form" novalidate>
+          <h3 style="margin: 0 0 10px; font-size: 16px;">Оформление заказа</h3>
+
+          <div class="form-group">
+            <label for="customer-name">Имя *</label>
+            <input type="text" id="customer-name" name="name" class="form-control" placeholder="Например, Анна" required>
+            <div class="field-error" data-error="name"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-phone">Телефон *</label>
+            <input type="tel" id="customer-phone" name="phone" class="form-control" placeholder="+7 900 123-45-67" required>
+            <div class="field-error" data-error="phone"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-address">Адрес доставки *</label>
+            <input type="text" id="customer-address" name="address" class="form-control" placeholder="Улица, дом, кв., подъезд" required>
+            <div class="field-error" data-error="address"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Способ оплаты</label>
+            <div class="radio-group">
+              <label><input type="radio" name="payment" value="cash" checked> Наличные</label>
+              <label><input type="radio" name="payment" value="card"> Картой курьеру</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="order-comment">Комментарий</label>
+            <input type="text" id="order-comment" name="comment" class="form-control" placeholder="Код домофона, сдача и т. п.">
+          </div>
+
+          <button type="submit" id="submit-order-btn" class="btn btn--primary" style="width: 100%;">
+            Оформить заказ
+          </button>
+        </form>
+
+        <div id="order-result" class="order-result" hidden></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <span>© 2026 Пиццерия «Флоренция»</span>
+      <span>График работы: 10:00–23:00 · Учебный MVP</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
