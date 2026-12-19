@@ -1,6 +1,6 @@
 // Модуль catalog: фильтрация по категориям, живой поиск и отрисовка карточек (F-01..F-03)
 import { CATEGORIES, MENU_ITEMS } from './data.js';
-import { formatPrice } from '../ui/ui.js';
+import { formatPrice } from './ui.js';
 
 export function filterMenuItems(items, { category = 'all', query = '' } = {}) {
   const normalizedQuery = query.trim().toLowerCase();
